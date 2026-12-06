@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Masih Maintenance ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient-1: #fff5f7;
+      --bg-gradient-2: #eef6ff;
+      --bg-gradient-3: #fef9e7;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --primary: #ff7aa2;
+      --primary-dark: #f25c8a;
+      --secondary: #6ec6ff;
+      --accent-yellow: #ffd166;
+      --accent-mint: #7ae582;
+      --text-main: #2f3542;
+      --text-muted: #636e72;
+      --shadow-soft: 0 20px 50px rgba(255, 122, 162, 0.16), 0 8px 20px rgba(110, 198, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 14s ease infinite;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      position: relative;
+    }
+
+    /* Background Floating Shapes */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+      animation: floatBlob 9s ease-in-out infinite;
+    }
+
+    .blob-1 {
+      width: clamp(140px, 24vw, 300px);
+      height: clamp(140px, 24vw, 300px);
+      background: radial-gradient(circle, #ffd6e0 0%, rgba(255, 214, 224, 0) 72%);
+      top: -5%;
+      left: -4%;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: clamp(160px, 28vw, 340px);
+      height: clamp(160px, 28vw, 340px);
+      background: radial-gradient(circle, #cde8ff 0%, rgba(205, 232, 255, 0) 72%);
+      bottom: -8%;
+      right: -5%;
+      animation-delay: -3s;
+    }
+
+    .blob-3 {
+      width: clamp(110px, 18vw, 220px);
+      height: clamp(110px, 18vw, 220px);
+      background: radial-gradient(circle, #fff0b3 0%, rgba(255, 240, 179, 0) 72%);
+      top: 15%;
+      right: 12%;
+      animation-delay: -6s;
+    }
+
+    .floating-icon {
+      position: absolute;
+      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      opacity: 0.7;
+      animation: driftUp 8s ease-in-out infinite;
+      user-select: none;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      border-radius: clamp(24px, 5vw, 36px);
+      padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 4.5vw, 2.5rem);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      animation: cardPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Status Pill */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff0f5;
+      color: var(--primary-dark);
+      border: 1.5px solid #ffd1e0;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: clamp(0.78rem, 2vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: clamp(1rem, 3vw, 1.4rem);
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.12);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Cute Mascot Wrapper */
+    .mascot-stage {
+      position: relative;
+      width: clamp(165px, 42vw, 220px);
+      height: clamp(165px, 42vw, 220px);
+      margin: 0 auto clamp(0.75rem, 2.5vw, 1.25rem);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-stage:hover {
+      transform: scale(1.05);
+    }
+
+    .mascot-stage:active,
+    .mascot-stage.boing {
+      animation: mascotBoing 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: mascotHover 3.2s ease-in-out infinite;
+    }
+
+    /* SVG Internal Animations */
+    .gear-spin {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinSlow 7s linear infinite;
+    }
+
+    .gear-spin-reverse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinReverse 5s linear infinite;
+    }
+
+    .wrench-wave {
+      transform-origin: 20% 80%;
+      transform-box: fill-box;
+      animation: wrenchTilt 2.2s ease-in-out infinite;
+    }
+
+    .eye-blink {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blink 4.2s infinite;
+    }
+
+    .sparkle-twinkle {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .shadow-oval {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: shadowScale 3.2s ease-in-out infinite;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid #e3f2fd;
+      color: #4a5568;
+      font-size: clamp(0.82rem, 2.2vw, 0.94rem);
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 16px;
+      margin-bottom: clamp(1rem, 2.5vw, 1.35rem);
+      box-shadow: 0 6px 16px rgba(110, 198, 255, 0.14);
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-left: 2px solid #e3f2fd;
+      border-top: 2px solid #e3f2fd;
+    }
+
+    /* Typography */
+    h1 {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.65rem, 5.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(120deg, var(--primary) 0%, #ff9a76 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 2.6vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto clamp(1.4rem, 4vw, 1.9rem);
+    }
+
+    /* Cute Progress Bar */
+    .progress-wrapper {
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 5px;
+      max-width: 380px;
+      margin: 0 auto 0.65rem;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 14px;
+      width: 72%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff7aa2,
+        #ff7aa2 10px,
+        #ff9ebb 10px,
+        #ff9ebb 20px
+      );
+      background-size: 28px 28px;
+      animation: moveStripes 1.2s linear infinite, breatheBar 3.5s ease-in-out infinite;
+      position: relative;
+    }
+
+    .progress-caption {
+      font-size: clamp(0.78rem, 2vw, 0.85rem);
+      color: #8395a7;
+      font-weight: 600;
+      margin-bottom: clamp(1.4rem, 4vw, 1.9rem);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(0.9rem, 2.4vw, 1rem);
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      min-height: 48px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #ff9472 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 122, 162, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(255, 122, 162, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #f0f7ff;
+      color: #3b82f6;
+      border: 1.5px solid #dbeafe;
+    }
+
+    .btn-secondary:hover {
+      background: #e0f0ff;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .tap-hint {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Keyframes */
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(14px, -18px) scale(1.06); }
+    }
+
+    @keyframes driftUp {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(12deg); }
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes mascotHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes shadowScale {
+      0%, 100% { transform: scaleX(1); opacity: 0.22; }
+      50% { transform: scaleX(0.82); opacity: 0.12; }
+    }
+
+    @keyframes mascotBoing {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.16, 0.86); }
+      55% { transform: scale(0.9, 1.12) translateY(-12px); }
+      75% { transform: scale(1.05, 0.96); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes wrenchTilt {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    @keyframes blink {
+      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+      48%, 98% { transform: scaleY(0.1); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85); opacity: 0.5; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    @keyframes moveStripes {
+      0% { background-position: 0 0; }
+      100% { background-position: 28px 0; }
+    }
+
+    @keyframes breatheBar {
+      0%, 100% { width: 68%; }
+      50% { width: 82%; }
+    }
+
+    /* Responsive Adjustments for Extra Small Phones & Landscape */
+    @media (max-width: 380px) {
+      .card {
+        padding: 1.5rem 1rem;
+        border-radius: 22px;
+      }
+      .actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Floating Background -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <span class="floating-icon" style="top: 12%; left: 10%; animation-delay: 0s;">✨</span>
+    <span class="floating-icon" style="top: 22%; right: 14%; animation-delay: 1.5s;">⚙️</span>
+    <span class="floating-icon" style="bottom: 18%; left: 14%; animation-delay: 3s;">🛠️</span>
+    <span class="floating-icon" style="bottom: 14%; right: 12%; animation-delay: 4.5s;">💫</span>
+  </div>
+
+  <!-- Main Responsive Card -->
+  <main class="card" role="main">
+    <div class="status-badge">
+      <span class="pulse-dot"></span>
+      <span>Sedang Perbaikan Sistem</span>
+    </div>
+
+    <!-- Cute Interactive Robot Mascot SVG -->
+    <div class="mascot-stage" id="mascot" role="button" tabindex="0" aria-label="Klik maskot robot lucu">
+      <svg class="mascot-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Floor Shadow -->
+        <ellipse class="shadow-oval" cx="120" cy="218" rx="54" ry="10" fill="#94A3B8" />
+
+        <!-- Floating Gears -->
+        <g class="gear-spin" transform="translate(36, 62)">
+          <circle cx="0" cy="0" r="14" fill="#BDE0FE" />
+          <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+          <rect x="-3" y="-19" width="6" height="6" rx="2" fill="#BDE0FE" />
+          <rect x="-3" y="13" width="6" height="6" rx="2" fill="#BDE0FE" />
+          <rect x="-19" y="-3" width="6" height="6" rx="2" fill="#BDE0FE" />
+          <rect x="13" y="-3" width="6" height="6" rx="2" fill="#BDE0FE" />
+        </g>
+
+        <g class="gear-spin-reverse" transform="translate(202, 54)">
+          <circle cx="0" cy="0" r="11" fill="#FFC8DD" />
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" />
+          <rect x="-2.5" y="-15" width="5" height="5" rx="1.5" fill="#FFC8DD" />
+          <rect x="-2.5" y="10" width="5" height="5" rx="1.5" fill="#FFC8DD" />
+          <rect x="-15" y="-2.5" width="5" height="5" rx="1.5" fill="#FFC8DD" />
+          <rect x="10" y="-2.5" width="5" height="5" rx="1.5" fill="#FFC8DD" />
+        </g>
+
+        <!-- Sparkles -->
+        <path class="sparkle-twinkle" d="M192 108L195 115L202 118L195 121L192 128L189 121L182 118L189 115L192 108Z" fill="#FFD166" />
+        <path class="sparkle-twinkle" style="animation-delay: 1s;" d="M46 126L48 131L53 133L48 135L46 140L44 135L39 133L44 131L46 126Z" fill="#FF7AA2" />
+
+        <!-- Robot Legs -->
+        <rect x="92" y="176" width="18" height="22" rx="9" fill="#94A3B8" />
+        <rect x="130" y="176" width="18" height="22" rx="9" fill="#94A3B8" />
+        <path d="M86 196C86 190 92 186 101 186C110 186 116 190 116 196H86Z" fill="#475569" />
+        <path d="M124 196C124 190 130 186 139 186C148 186 154 190 154 196H124Z" fill="#475569" />
+
+        <!-- Left Arm -->
+        <path d="M68 136C52 140 46 154 54 164" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+        <circle cx="54" cy="165" r="8" fill="#FF7AA2" />
+
+        <!-- Right Arm + Cute Wrench -->
+        <g class="wrench-wave">
+          <path d="M172 134C188 128 196 116 192 104" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+          <!-- Wrench -->
+          <g transform="translate(186, 76) rotate(22)">
+            <rect x="6" y="14" width="10" height="32" rx="5" fill="#64748B" />
+            <path d="M11 0C4.9 0 0 4.9 0 11C0 15.5 2.7 19.4 6.6 21.1V13.5L11 11L15.4 13.5V21.1C19.3 19.4 22 15.5 22 11C22 4.9 17.1 0 11 0Z" fill="#94A3B8" />
+          </g>
+          <circle cx="192" cy="104" r="8" fill="#FF7AA2" />
+        </g>
+
+        <!-- Robot Body -->
+        <rect x="72" y="122" width="96" height="62" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+        <!-- Belly Screen -->
+        <rect x="90" y="136" width="60" height="32" rx="12" fill="#F1F5F9" />
+        <!-- Heart / Pulse on Belly -->
+        <path d="M120 159C120 159 109 152 109 145.5C109 142.5 111.4 140 114.5 140C116.5 140 118.4 141 120 142.8C121.6 141 123.5 140 125.5 140C128.6 140 131 142.5 131 145.5C131 152 120 159 120 159Z" fill="#FF7AA2" />
+
+        <!-- Robot Ears -->
+        <rect x="54" y="76" width="14" height="28" rx="7" fill="#6EC6FF" />
+        <rect x="172" y="76" width="14" height="28" rx="7" fill="#6EC6FF" />
+
+        <!-- Robot Head -->
+        <rect x="64" y="52" width="112" height="76" rx="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4" />
+
+        <!-- Face Visor -->
+        <rect x="76" y="66" width="88" height="48" rx="22" fill="#1E293B" />
+
+        <!-- Cute Eyes -->
+        <g class="eye-blink">
+          <circle cx="100" cy="88" r="8.5" fill="#6EC6FF" />
+          <circle cx="103" cy="85" r="3" fill="#FFFFFF" />
+          <circle cx="140" cy="88" r="8.5" fill="#6EC6FF" />
+          <circle cx="143" cy="85" r="3" fill="#FFFFFF" />
+        </g>
+
+        <!-- Rosy Cheeks -->
+        <ellipse cx="89" cy="99" rx="6.5" ry="4" fill="#FF7AA2" opacity="0.85" />
+        <ellipse cx="151" cy="99" rx="6.5" ry="4" fill="#FF7AA2" opacity="0.85" />
+
+        <!-- Cute Smile -->
+        <path d="M113 98C115.5 102.5 124.5 102.5 127 98" stroke="#FFD166" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Yellow Construction Hard Hat -->
+        <path d="M74 56C74 34 94 20 120 20C146 20 166 34 166 56H74Z" fill="#FFD166" stroke="#F59E0B" stroke-width="3" />
+        <rect x="113" y="18" width="14" height="36" rx="6" fill="#FBBF24" />
+        <rect x="64" y="52" width="112" height="9" rx="4.5" fill="#F59E0B" />
+      </svg>
+    </div>
+
+    <!-- Interactive Speech Bubble -->
+    <div class="speech-bubble" id="bubbleText">
+      Lagi ngencengin baut biar makin ngebut! 🔧✨
+    </div>
+
+    <!-- Main Headline -->
+    <h1>Website Masih <span class="highlight">Maintenance</span></h1>
+
+    <p class="subtitle">
+      Maaf ya, halaman ini lagi dirapihin dulu biar tampilannya makin kece dan nyaman buat kamu. Coba balik lagi sebentar lagi ya! 🚀
+    </p>
+
+    <!-- Animated Progress Bar -->
+    <div class="progress-wrapper" aria-label="Progres perbaikan">
+      <div class="progress-bar"></div>
+    </div>
+    <p class="progress-caption">Sedang merapikan fitur &amp; server...</p>
+
+    <!-- Buttons -->
+    <div class="actions">
+      <button class="btn btn-primary" id="refreshBtn" type="button">
+        <span>🔄</span>
+        <span>Coba Muat Ulang</span>
+      </button>
+      <button class="btn btn-secondary" id="cheerBtn" type="button">
+        <span>💖</span>
+        <span>Semangatin Robot</span>
+      </button>
+    </div>
+
+    <p class="tap-hint">Tips: Coba klik robotnya deh! 👆</p>
+  </main>
+
+  <script>
+    const mascot = document.getElementById('mascot');
+    const bubbleText = document.getElementById('bubbleText');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const cheerBtn = document.getElementById('cheerBtn');
+
+    const cuteMessages = [
+      "Lagi ngencengin baut biar makin ngebut! 🔧✨",
+      "Bentar yaa, kabel-kabelnya lagi dirapihin~ 🎀",
+      "Sabar ya, dikit lagi kelar kok! ☕💖",
+      "Hehe geli tau diklik-klik terus! 😆🤖",
+      "Lagi nyapu bug-bug nakal di server! 🧹🐛",
+      "Makasih udah sabar nungguin kami! 🌟"
+    ];
+
+    let msgIndex = 0;
+
+    function triggerMascotReaction() {
+      mascot.classList.remove('boing');
+      void mascot.offsetWidth; // trigger reflow
+      mascot.classList.add('boing');
+
+      msgIndex = (msgIndex + 1) % cuteMessages.length;
+      bubbleText.style.transform = 'scale(0.92)';
+      bubbleText.style.opacity = '0.6';
+
+      setTimeout(() => {
+        bubbleText.textContent = cuteMessages[msgIndex];
+        bubbleText.style.transform = 'scale(1)';
+        bubbleText.style.opacity = '1';
+      }, 140);
+    }
+
+    mascot.addEventListener('click', triggerMascotReaction);
+    mascot.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerMascotReaction();
+      }
+    });
+
+    cheerBtn.addEventListener('click', () => {
+      triggerMascotReaction();
+      cheerBtn.innerHTML = '<span>🎉</span><span>Makasih Banyak!</span>';
+      setTimeout(() => {
+        cheerBtn.innerHTML = '<span>💖</span><span>Semangatin Robot</span>';
+      }, 1500);
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      refreshBtn.innerHTML = '<span>⏳</span><span>Mengecek...</span>';
+      setTimeout(() => {
+        location.reload();
+      }, 450);
+    });
+  </script>
+</body>
+</html>
